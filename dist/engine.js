@@ -1,4 +1,4 @@
-/* Simulation engine with hourly constrained LP and retained legacy benchmark. */
+/* Simulation engine with hourly constrained linear programming. */
 (function (root) {
   const optimizer = typeof module !== "undefined" ? require("./dispatch-optimizer.js") : root.DispatchOptimizer;
   const hours = Array.from({ length: 24 }, (_, i) => i);
@@ -31,156 +31,10 @@
     );
     return { hours, load, pv, actual, actualPV, price, carbon };
   }
-  function calculate(
-    data,
-    config,
-    weight = 0,
-    state = "normal",
-    prefix = null,
-    frozenHours = 14,
-  ) {
-    const capacity = Number(config.capacity),
-      power = Number(config.power),
-      eff = 0.95,
-      min = capacity * 0.15,
-      max = capacity * 0.9,
-      initial = capacity * 0.5;
-    let energy = initial;
-    const rows = [];
-    const available = state !== "failed";
-    const score = data.price.map((p, h) => p + weight * data.carbon[h]);
-    const sorted = [...score].sort((a, b) => a - b),
-      low = sorted[7],
-      high = sorted[16];
-    for (let h = 0; h < 24; h++) {
-      if (prefix && h < frozenHours) {
-        const r = { ...prefix[h] };
-        rows.push(r);
-        energy = r.energy;
-        continue;
-      }
-      const active = available || h < 14;
-      let net = data.load[h] - data.pv[h],
-        charge = 0,
-        discharge = 0;
-      let reason = active ? "hold" : "unavailable";
-      const statePower = state === "partial" && h >= 14 ? power * 0.35 : power;
-      const p = h >= (config.availableFromHour ?? 24)
-        ? Math.min(statePower, config.availablePower)
-        : statePower;
-      if (active) {
-        if (net < 0) {
-          reason = "pv_surplus";
-          charge = Math.min(-net, p, (max - energy) / eff);
-        } else if (score[h] < (low + high) / 2 && h < 21) {
-          reason = "lower_score";
-          charge = Math.min(
-            p *
-              Math.min(
-                1,
-                ((low + high) / 2 - score[h]) /
-                  Math.max(0.01, (low + high) / 2 - sorted[0]),
-              ),
-            (max - energy) / eff,
-          );
-        } else if (score[h] > (low + high) / 2) {
-          reason = "higher_score";
-          discharge = Math.min(
-            p *
-              Math.min(
-                1,
-                (score[h] - (low + high) / 2) /
-                  Math.max(0.01, sorted[23] - (low + high) / 2),
-              ),
-            net,
-            (energy - min) * eff,
-          );
-        }
-        if (h === 23) {
-          reason = "terminal";
-          if (energy > initial)
-            discharge = Math.min(p, Math.max(0, net), (energy - initial) * eff);
-          else charge = Math.min(p, (initial - energy) / eff);
-        }
-      }
-      if (active) {
-        const remaining = (23 - h) * p;
-        const floor = initial - remaining * eff,
-          ceiling = initial + remaining / eff;
-        const projected = energy + charge * eff - discharge / eff;
-        if (projected < floor) {
-          reason = "terminal";
-          discharge = 0;
-          charge = Math.min(p, Math.max(0, (floor - energy) / eff));
-        }
-        if (projected > ceiling) {
-          reason = "terminal";
-          charge = 0;
-          discharge = Math.min(
-            p,
-            Math.max(0, net),
-            Math.max(0, (energy - ceiling) * eff),
-          );
-        }
-      }
-      const startSoc = 100 * energy / capacity;
-      energy += charge * eff - discharge / eff;
-      const grid = Math.max(0, net + charge - discharge),
-        curtail = Math.max(0, -net - charge);
-      rows.push({
-        h,
-        load: data.load[h],
-        pv: data.pv[h],
-        charge,
-        discharge,
-        powerLimit: active ? p : 0,
-        startSoc,
-        reason,
-        grid,
-        curtail,
-        soc: (energy / capacity) * 100,
-        energy,
-        price: data.price[h],
-        carbon: data.carbon[h],
-      });
-    }
-    return {
-      rows,
-      cost: rows.reduce((s, r) => s + r.grid * r.price, 0),
-      carbon: rows.reduce((s, r) => s + r.grid * r.carbon, 0),
-      grid: rows.reduce((s, r) => s + r.grid, 0),
-      curtail: rows.reduce((s, r) => s + r.curtail, 0),
-      capacity,
-      power,
-      weight,
-      state,
-      availableFromHour: config.availableFromHour,
-      availablePower: config.availablePower,
-      initial,
-      terminal: energy,
-    };
-  }
-  function legacyPlans(data, config, state = "normal", prefix = null, frozenHours = 14) {
-    const candidates = Array.from({ length: 81 }, (_, i) =>
-      calculate(data, config, i * 0.1, state, prefix, frozenHours),
-    );
-    const base = candidates.reduce((a, b) => (b.cost < a.cost ? b : a));
-    const green = candidates.reduce((a, b) => (b.carbon < a.carbon ? b : a));
-    const feasible = candidates.filter(
-      (p) => p.cost <= base.cost * (1 + Number(config.budget) / 100) + 1e-6,
-    );
-    const constrained = feasible.sort((a, b) => a.carbon - b.carbon)[0] || base;
-    return [
-      { ...base, key: "economic", name: "经济优先" },
-      { ...green, key: "green", name: "低碳优先" },
-      { ...constrained, key: "balanced", name: "成本约束低碳" },
-    ];
-  }
   function plans(data, config, state = "normal", prefix = null, frozenHours = 14) {
     return optimizer.plans(data, config, state, prefix, frozenHours);
   }
   function planRemaining(data, config, dayAhead, history) {
-    const solve = config.optimizer === "legacy" ? legacyPlans : plans;
     // Compare whole-day costs, including the executed prefix. Re-starting the
     // timer at the optimizer's new SOC each hour would silently reset its budget.
     const referenceData = { ...data, load: [...data.load], pv: [...data.pv] };
@@ -189,7 +43,7 @@
       referenceData.pv[entry.actual.h] = entry.actual.pv;
     }
     const dailyFixedTimerCost = optimizer.fixedTimer(referenceData, config).cost;
-    return solve(data, { ...config, dailyFixedTimerCost }, "normal", history.map(entry => entry.actual), history.length)
+    return plans(data, { ...config, dailyFixedTimerCost }, "normal", history.map(entry => entry.actual), history.length)
       .find(candidate => candidate.key === dayAhead.key);
   }
   function applyStorageFeedback(data, config, dayAhead, previous, power) {
@@ -318,7 +172,7 @@
       ),
     };
   }
-  const api = { dataset, calculate, plans, legacyPlans, fixedTimer: optimizer.fixedTimer, verify, error, noStorage, advanceSimulation, applyStorageFeedback };
+  const api = { dataset, plans, fixedTimer: optimizer.fixedTimer, verify, error, noStorage, advanceSimulation, applyStorageFeedback };
   root.Engine = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

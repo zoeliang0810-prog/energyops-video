@@ -601,7 +601,7 @@ function ask(type) {
     const charges = p.rows
       .filter((r) => r.charge > 0.1)
       .map((r) => String(r.h).padStart(2, "0") + ":00");
-    S.answer = `当前采用“${p.name}”。充电时段为 ${charges.join("、") || "无"}，依据电价与碳因子加权分数、SOC 和功率边界选择；末端恢复初始能量也可能触发补充充电。<br><br>${btn("查看参数依据", "go('parameters')", "small")}`;
+    S.answer = `当前采用“${p.name}”。充电时段为 ${charges.join("、") || "无"}，依据全天线性规划目标、SOC 和功率约束联合求解；末端恢复初始能量也可能触发补充充电。<br><br>${btn("查看参数依据", "go('parameters')", "small")}`;
   }
   if (type === "budget")
     S.answer = `本方案费用 ${fmt(p.cost)} 元；同输入经济基准 ${fmt(base.cost)} 元，增幅 ${fmt((p.cost / base.cost - 1) * 100)}%。预算上限 ${fmt(base.cost * (1 + currentConfig().budget / 100))} 元，因此${p.cost <= base.cost * (1 + currentConfig().budget / 100) + 1e-6 ? "满足" : "超出"} ${currentConfig().budget}% 费用增幅约束。<br><br>购电碳排 ${fmt(p.carbon)} kgCO₂。${p.carbon >= base.carbon - 1e-6 ? "当前候选未产生额外减碳收益，不保证每个配置都有改善。" : ""}`;

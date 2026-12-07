@@ -356,8 +356,6 @@ function batteryLogicPanel(dayAhead) {
     optimized_discharge: "按全天目标与约束安排放电",
     unavailable: "储能停用",
     pv_surplus: "优先用富余光伏充电",
-    lower_score: "电价与碳因子加权分数偏低，优先安排充电",
-    higher_score: "加权分数偏高，安排放电减少购电",
     terminal: "按日末 SOC 目标调整动作",
   }[row.reason];
   const action = row.charge > 1e-6 ? "充电" : row.discharge > 1e-6 ? "放电" : "待机";

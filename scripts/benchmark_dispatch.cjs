@@ -23,22 +23,20 @@ for (let i = 0; i < days.length; i++) {
   const timer = E.fixedTimer(actual, config);
   if (!E.verify(timer).ok) throw new Error("Invalid timer " + dates[i]);
   raw.push({ date: dates[i], strategy: "fixed_timer", ...metrics(timer), verified: true });
-  for (const method of ["legacy", "lp"]) {
-    const plans = method === "legacy" ? E.legacyPlans(d, config) : E.plans(d, config);
-    for (const index of [0, 2]) {
-      const initial = plans[index];
-      if (!E.verify(initial).ok) throw new Error("Invalid initial plan " + dates[i]);
-      let feedback = null;
-      let infeasibleSteps = 0;
-      for (let hour = 0; hour < 24; hour++) {
-        feedback = E.advanceSimulation(d, { ...config, optimizer: method }, initial, feedback);
-        if (feedback.plan.budgetInfeasible) infeasibleSteps++;
-        if (!E.verify(feedback.plan).ok) throw new Error("Invalid rolling plan " + dates[i] + " " + method + " " + hour);
-      }
-      const plan = { ...feedback.plan, rows: feedback.history.map(r => r.actual) };
-      if (!E.verify(plan).ok) throw new Error("Invalid completed replay " + dates[i]);
-      raw.push({ date: dates[i], strategy: method + "_" + initial.key, ...metrics(plan), budget_infeasible_steps: infeasibleSteps, verified: true });
+  const plans = E.plans(d, config);
+  for (const index of [0, 2]) {
+    const initial = plans[index];
+    if (!E.verify(initial).ok) throw new Error("Invalid initial plan " + dates[i]);
+    let feedback = null;
+    let infeasibleSteps = 0;
+    for (let hour = 0; hour < 24; hour++) {
+      feedback = E.advanceSimulation(d, config, initial, feedback);
+      if (feedback.plan.budgetInfeasible) infeasibleSteps++;
+      if (!E.verify(feedback.plan).ok) throw new Error("Invalid rolling plan " + dates[i] + " " + initial.key + " " + hour);
     }
+    const plan = { ...feedback.plan, rows: feedback.history.map(r => r.actual) };
+    if (!E.verify(plan).ok) throw new Error("Invalid completed replay " + dates[i]);
+    raw.push({ date: dates[i], strategy: "lp_" + initial.key, ...metrics(plan), budget_infeasible_steps: infeasibleSteps, verified: true });
   }
 }
 function summarize(rows) {

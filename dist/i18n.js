@@ -31,8 +31,6 @@ const translations = {
   当前时段未触发充放电规则: "No charge or discharge rule triggered",
   储能停用: "Battery unavailable",
   优先用富余光伏充电: "Prioritize charging from surplus PV",
-  "电价与碳因子加权分数偏低，优先安排充电": "Charge when the weighted price and carbon score is low",
-  "加权分数偏高，安排放电减少购电": "Discharge when the weighted score is high to reduce grid purchases",
   "按日末 SOC 目标调整动作": "Adjust for the end-of-day SOC target",
   当小时功率上限: "Hourly power limit",
   电网碳因子: "Grid carbon factor",

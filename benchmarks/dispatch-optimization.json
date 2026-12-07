@@ -14,7 +14,7 @@
     "baseline": "00:00–07:00 charge; 17:00–22:00 discharge; 240 kWh stored-energy transfer with feasible SOC/power and terminal correction",
     "data_sha256": "b3caa126e962be38a5046e7ba5680297ce6bc195e2bcf78c21e43117534d1dc4",
     "carbon_sha256": "589057cda97bd3b3f76cd94fb17dc487ab23a7d0fb1c7efc91462d32883b709b",
-    "engine_sha256": "aba8dab721e01599ac36473d308afc3f1d683a3b521ca08f33ff7956ef9ac3d6",
+    "engine_sha256": "a501e179b5e115f3d83ba706284d454ee165c09839f1d631b704ea1582cfd048",
     "optimizer_sha256": "b21be9a7331cb8de79f08e30e175b76120d6db68767a29f5ed0c5c9e4b92046b"
   },
   "october_16_days": {
@@ -31,34 +31,6 @@
       "cost_saved_cny": 0,
       "cost_saved_pct": 0,
       "carbon_saved_kg": 0
-    },
-    "legacy_economic": {
-      "days": 16,
-      "cost_cny": 714959.2031965741,
-      "carbon_kg": 333632.44369170035,
-      "curtail_kwh": 206.47177866044365,
-      "throughput_kwh": 27163.029205557137,
-      "cost_wins": 16,
-      "cost_ties": 0,
-      "cost_losses": 0,
-      "budget_infeasible_steps": 0,
-      "cost_saved_cny": 1619.247812347603,
-      "cost_saved_pct": 0.22596937014610877,
-      "carbon_saved_kg": 1190.760156250035
-    },
-    "legacy_balanced": {
-      "days": 16,
-      "cost_cny": 718590.1324512266,
-      "carbon_kg": 332858.0906756815,
-      "curtail_kwh": 205.72068278204952,
-      "throughput_kwh": 17910.497551987875,
-      "cost_wins": 0,
-      "cost_ties": 0,
-      "cost_losses": 16,
-      "budget_infeasible_steps": 0,
-      "cost_saved_cny": -2011.6814423048636,
-      "cost_saved_pct": -0.2807342921731004,
-      "carbon_saved_kg": 1965.1131722689024
     },
     "lp_economic": {
       "days": 16,
@@ -104,34 +76,6 @@
       "cost_saved_pct": 0,
       "carbon_saved_kg": 0
     },
-    "legacy_economic": {
-      "days": 44,
-      "cost_cny": 2083482.4395649873,
-      "carbon_kg": 958501.2886858203,
-      "curtail_kwh": 206.47177866044365,
-      "throughput_kwh": 74698.3303152822,
-      "cost_wins": 44,
-      "cost_ties": 0,
-      "cost_losses": 0,
-      "budget_infeasible_steps": 0,
-      "cost_saved_cny": 4312.577480418142,
-      "cost_saved_pct": 0.20656134559230785,
-      "carbon_saved_kg": 3241.769725397229
-    },
-    "legacy_balanced": {
-      "days": 44,
-      "cost_cny": 2093468.3493868422,
-      "carbon_kg": 956384.9665915152,
-      "curtail_kwh": 205.72068278204952,
-      "throughput_kwh": 49253.86826796666,
-      "cost_wins": 0,
-      "cost_ties": 0,
-      "cost_losses": 44,
-      "budget_infeasible_steps": 0,
-      "cost_saved_cny": -5673.332341436762,
-      "cost_saved_pct": -0.2717379960732696,
-      "carbon_saved_kg": 5358.091819702298
-    },
     "lp_economic": {
       "days": 44,
       "cost_cny": 2083262.8205024782,
@@ -173,26 +117,6 @@
     },
     {
       "date": "2025-09-01",
-      "strategy": "legacy_economic",
-      "cost_cny": 46808.541387606,
-      "carbon_kg": 21536.870490862293,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-01",
-      "strategy": "legacy_balanced",
-      "cost_cny": 47035.50497929183,
-      "carbon_kg": 21486.247349235826,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-01",
       "strategy": "lp_economic",
       "cost_cny": 46803.586668779055,
       "carbon_kg": 21531.95729730053,
@@ -218,26 +142,6 @@
       "carbon_kg": 22833.0170826997,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-02",
-      "strategy": "legacy_economic",
-      "cost_cny": 51107.588278097304,
-      "carbon_kg": 22760.421291678427,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-02",
-      "strategy": "legacy_balanced",
-      "cost_cny": 51334.551869783136,
-      "carbon_kg": 22713.65357353673,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -271,26 +175,6 @@
     },
     {
       "date": "2025-09-03",
-      "strategy": "legacy_economic",
-      "cost_cny": 52849.25259376919,
-      "carbon_kg": 23545.043706024288,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.689325347322,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-03",
-      "strategy": "legacy_balanced",
-      "cost_cny": 53076.21618545502,
-      "carbon_kg": 23501.100994577984,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-03",
       "strategy": "lp_economic",
       "cost_cny": 52844.29787494225,
       "carbon_kg": 23546.81094264268,
@@ -316,26 +200,6 @@
       "carbon_kg": 20484.530139049304,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-04",
-      "strategy": "legacy_economic",
-      "cost_cny": 42710.37616883037,
-      "carbon_kg": 20410.38539698934,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-04",
-      "strategy": "legacy_balanced",
-      "cost_cny": 42937.3397605162,
-      "carbon_kg": 20365.16662988634,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -369,26 +233,6 @@
     },
     {
       "date": "2025-09-05",
-      "strategy": "legacy_economic",
-      "cost_cny": 42848.78420652825,
-      "carbon_kg": 20278.126613208624,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-05",
-      "strategy": "legacy_balanced",
-      "cost_cny": 43075.74779821408,
-      "carbon_kg": 20226.869249779935,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-05",
       "strategy": "lp_economic",
       "cost_cny": 42843.82948770131,
       "carbon_kg": 20272.41640560901,
@@ -414,26 +258,6 @@
       "carbon_kg": 23299.283718053764,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-06",
-      "strategy": "legacy_economic",
-      "cost_cny": 51364.92515364756,
-      "carbon_kg": 23230.312120576942,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-06",
-      "strategy": "legacy_balanced",
-      "cost_cny": 51591.888745333395,
-      "carbon_kg": 23179.9202088908,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -467,26 +291,6 @@
     },
     {
       "date": "2025-09-07",
-      "strategy": "legacy_economic",
-      "cost_cny": 48501.66642996358,
-      "carbon_kg": 22355.74047501693,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.689325347322,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-07",
-      "strategy": "legacy_balanced",
-      "cost_cny": 48728.63002164943,
-      "carbon_kg": 22312.037996119667,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-07",
       "strategy": "lp_economic",
       "cost_cny": 48496.71171113663,
       "carbon_kg": 22357.74794418437,
@@ -512,26 +316,6 @@
       "carbon_kg": 27017.06870937331,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-09",
-      "strategy": "legacy_economic",
-      "cost_cny": 62073.16211966766,
-      "carbon_kg": 26947.978577697082,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-09",
-      "strategy": "legacy_balanced",
-      "cost_cny": 62300.1257113535,
-      "carbon_kg": 26897.70520021034,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -565,26 +349,6 @@
     },
     {
       "date": "2025-09-10",
-      "strategy": "legacy_economic",
-      "cost_cny": 50144.64280204461,
-      "carbon_kg": 22206.215699218686,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473213,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-10",
-      "strategy": "legacy_balanced",
-      "cost_cny": 50371.60639373046,
-      "carbon_kg": 22161.1017166639,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-10",
       "strategy": "lp_economic",
       "cost_cny": 50139.68808321768,
       "carbon_kg": 22206.8116647286,
@@ -610,26 +374,6 @@
       "carbon_kg": 22960.454908787608,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-11",
-      "strategy": "legacy_economic",
-      "cost_cny": 50809.304359848604,
-      "carbon_kg": 22891.52744708094,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-11",
-      "strategy": "legacy_balanced",
-      "cost_cny": 51036.26795153444,
-      "carbon_kg": 22841.091399624635,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -663,26 +407,6 @@
     },
     {
       "date": "2025-09-12",
-      "strategy": "legacy_economic",
-      "cost_cny": 53188.895564297825,
-      "carbon_kg": 23940.31471513085,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-12",
-      "strategy": "legacy_balanced",
-      "cost_cny": 53415.85915598366,
-      "carbon_kg": 23889.716902385073,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-12",
       "strategy": "lp_economic",
       "cost_cny": 53183.94084547088,
       "carbon_kg": 23935.42685044977,
@@ -708,26 +432,6 @@
       "carbon_kg": 21832.086831395092,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-13",
-      "strategy": "legacy_economic",
-      "cost_cny": 47665.21269607979,
-      "carbon_kg": 21756.847351790475,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-13",
-      "strategy": "legacy_balanced",
-      "cost_cny": 47892.17628776564,
-      "carbon_kg": 21712.723322232123,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -761,26 +465,6 @@
     },
     {
       "date": "2025-09-14",
-      "strategy": "legacy_economic",
-      "cost_cny": 49986.0665362754,
-      "carbon_kg": 22647.81220597487,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-14",
-      "strategy": "legacy_balanced",
-      "cost_cny": 50213.03012796123,
-      "carbon_kg": 22602.141714524576,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-14",
       "strategy": "lp_economic",
       "cost_cny": 49981.111817448465,
       "carbon_kg": 22647.851662589277,
@@ -806,26 +490,6 @@
       "carbon_kg": 23556.212628390796,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-16",
-      "strategy": "legacy_economic",
-      "cost_cny": 52842.76248721099,
-      "carbon_kg": 23481.808399096863,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-16",
-      "strategy": "legacy_balanced",
-      "cost_cny": 53069.72607889683,
-      "carbon_kg": 23436.84911922783,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -859,26 +523,6 @@
     },
     {
       "date": "2025-09-17",
-      "strategy": "legacy_economic",
-      "cost_cny": 55557.34626340877,
-      "carbon_kg": 25001.693857873288,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-17",
-      "strategy": "legacy_balanced",
-      "cost_cny": 55784.3098550946,
-      "carbon_kg": 24957.022681213988,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-17",
       "strategy": "lp_economic",
       "cost_cny": 55552.39154458183,
       "carbon_kg": 25002.732629278686,
@@ -904,26 +548,6 @@
       "carbon_kg": 22616.379321940403,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-18",
-      "strategy": "legacy_economic",
-      "cost_cny": 48592.94940646937,
-      "carbon_kg": 22547.449200844745,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-18",
-      "strategy": "legacy_balanced",
-      "cost_cny": 48819.912998155196,
-      "carbon_kg": 22497.01581277744,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -957,26 +581,6 @@
     },
     {
       "date": "2025-09-19",
-      "strategy": "legacy_economic",
-      "cost_cny": 43384.65372093078,
-      "carbon_kg": 20514.394671562593,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-19",
-      "strategy": "legacy_balanced",
-      "cost_cny": 43611.61731261662,
-      "carbon_kg": 20464.987083855765,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-19",
       "strategy": "lp_economic",
       "cost_cny": 43379.69900210383,
       "carbon_kg": 20510.69703192047,
@@ -1002,26 +606,6 @@
       "carbon_kg": 21318.752066678873,
       "curtail_kwh": 43.51854939330724,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-20",
-      "strategy": "legacy_economic",
-      "cost_cny": 44656.72288838234,
-      "carbon_kg": 21238.692586338682,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-20",
-      "strategy": "legacy_balanced",
-      "cost_cny": 44883.68648006819,
-      "carbon_kg": 21189.293989767582,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1055,26 +639,6 @@
     },
     {
       "date": "2025-09-21",
-      "strategy": "legacy_economic",
-      "cost_cny": 44055.26782375406,
-      "carbon_kg": 20907.354890850795,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-21",
-      "strategy": "legacy_balanced",
-      "cost_cny": 44282.2314154399,
-      "carbon_kg": 20856.958640002424,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-21",
       "strategy": "lp_economic",
       "cost_cny": 44050.31310492711,
       "carbon_kg": 20902.66858806712,
@@ -1100,26 +664,6 @@
       "carbon_kg": 21920.4848377829,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-22",
-      "strategy": "legacy_economic",
-      "cost_cny": 46865.743952164295,
-      "carbon_kg": 21850.15444913144,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-22",
-      "strategy": "legacy_balanced",
-      "cost_cny": 47092.707543850134,
-      "carbon_kg": 21801.121328619927,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1153,26 +697,6 @@
     },
     {
       "date": "2025-09-23",
-      "strategy": "legacy_economic",
-      "cost_cny": 46165.60464581262,
-      "carbon_kg": 21336.337058692407,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-23",
-      "strategy": "legacy_balanced",
-      "cost_cny": 46392.56823749845,
-      "carbon_kg": 21289.732810142978,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-23",
       "strategy": "lp_economic",
       "cost_cny": 46160.64992698568,
       "carbon_kg": 21335.442758207682,
@@ -1198,26 +722,6 @@
       "carbon_kg": 25500.100066108193,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-24",
-      "strategy": "legacy_economic",
-      "cost_cny": 55797.941371316105,
-      "carbon_kg": 25425.527449708592,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-24",
-      "strategy": "legacy_balanced",
-      "cost_cny": 56024.904963001936,
-      "carbon_kg": 25380.73655694523,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1251,26 +755,6 @@
     },
     {
       "date": "2025-09-25",
-      "strategy": "legacy_economic",
-      "cost_cny": 55576.28884902703,
-      "carbon_kg": 25252.433609462532,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-25",
-      "strategy": "legacy_balanced",
-      "cost_cny": 55803.25244071286,
-      "carbon_kg": 25202.255859822937,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-25",
       "strategy": "lp_economic",
       "cost_cny": 55571.33413020008,
       "carbon_kg": 25247.96580788765,
@@ -1296,26 +780,6 @@
       "carbon_kg": 19543.30988029137,
       "curtail_kwh": 136.45702967305033,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-26",
-      "strategy": "legacy_economic",
-      "cost_cny": 42631.2674051518,
-      "carbon_kg": 19442.621916630043,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-26",
-      "strategy": "legacy_balanced",
-      "cost_cny": 42858.230996837636,
-      "carbon_kg": 19392.293782750065,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1349,26 +813,6 @@
     },
     {
       "date": "2025-09-27",
-      "strategy": "legacy_economic",
-      "cost_cny": 45358.29288923825,
-      "carbon_kg": 20764.74834179408,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-27",
-      "strategy": "legacy_balanced",
-      "cost_cny": 45585.25648092408,
-      "carbon_kg": 20714.36378719474,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-27",
       "strategy": "lp_economic",
       "cost_cny": 45353.338170411305,
       "carbon_kg": 20760.07373525944,
@@ -1394,26 +838,6 @@
       "carbon_kg": 20677.505888430915,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-28",
-      "strategy": "legacy_economic",
-      "cost_cny": 44950.182346002584,
-      "carbon_kg": 20604.373347705834,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-28",
-      "strategy": "legacy_balanced",
-      "cost_cny": 45177.14593768841,
-      "carbon_kg": 20558.142379267945,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1447,26 +871,6 @@
     },
     {
       "date": "2025-09-29",
-      "strategy": "legacy_economic",
-      "cost_cny": 45580.530822722205,
-      "carbon_kg": 20891.203591483656,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473213,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-29",
-      "strategy": "legacy_balanced",
-      "cost_cny": 45807.49441440803,
-      "carbon_kg": 20841.48366337855,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-29",
       "strategy": "lp_economic",
       "cost_cny": 45575.57610389526,
       "carbon_kg": 20887.19361144325,
@@ -1492,26 +896,6 @@
       "carbon_kg": 21174.505672361523,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-09-30",
-      "strategy": "legacy_economic",
-      "cost_cny": 46449.26320016508,
-      "carbon_kg": 21102.455531694555,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-09-30",
-      "strategy": "legacy_balanced",
-      "cost_cny": 46676.2267918509,
-      "carbon_kg": 21055.142163198558,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1545,26 +929,6 @@
     },
     {
       "date": "2025-10-01",
-      "strategy": "legacy_economic",
-      "cost_cny": 42982.366551580504,
-      "carbon_kg": 20240.375746925965,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473213,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-01",
-      "strategy": "legacy_balanced",
-      "cost_cny": 43209.33014326634,
-      "carbon_kg": 20191.91273343843,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-01",
       "strategy": "lp_economic",
       "cost_cny": 42977.411832753554,
       "carbon_kg": 20237.622681503133,
@@ -1590,26 +954,6 @@
       "carbon_kg": 15820.735304448252,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-03",
-      "strategy": "legacy_economic",
-      "cost_cny": 33804.42571703705,
-      "carbon_kg": 15751.872830490654,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-03",
-      "strategy": "legacy_balanced",
-      "cost_cny": 34031.38930872288,
-      "carbon_kg": 15701.371795285284,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1643,26 +987,6 @@
     },
     {
       "date": "2025-10-04",
-      "strategy": "legacy_economic",
-      "cost_cny": 32749.402200557975,
-      "carbon_kg": 15862.143393192897,
-      "curtail_kwh": 23.497214145440353,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-04",
-      "strategy": "legacy_balanced",
-      "cost_cny": 32975.87757992285,
-      "carbon_kg": 15814.079060168524,
-      "curtail_kwh": 22.746118267046228,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-04",
       "strategy": "lp_economic",
       "cost_cny": 32742.83604760796,
       "carbon_kg": 15849.859946222741,
@@ -1688,26 +1012,6 @@
       "carbon_kg": 15799.393472706073,
       "curtail_kwh": 267.0571876764566,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-05",
-      "strategy": "legacy_economic",
-      "cost_cny": 31979.525295293533,
-      "carbon_kg": 15708.223966977494,
-      "curtail_kwh": 182.9745645150033,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-05",
-      "strategy": "legacy_balanced",
-      "cost_cny": 32206.48888697936,
-      "carbon_kg": 15656.674765695876,
-      "curtail_kwh": 182.9745645150033,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1741,26 +1045,6 @@
     },
     {
       "date": "2025-10-06",
-      "strategy": "legacy_economic",
-      "cost_cny": 33253.795252414326,
-      "carbon_kg": 16411.88652734144,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-06",
-      "strategy": "legacy_balanced",
-      "cost_cny": 33480.75884410016,
-      "carbon_kg": 16362.546891397937,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-06",
       "strategy": "lp_economic",
       "cost_cny": 33248.840533587376,
       "carbon_kg": 16408.25683946264,
@@ -1786,26 +1070,6 @@
       "carbon_kg": 17206.052185758923,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-07",
-      "strategy": "legacy_economic",
-      "cost_cny": 35040.74677044734,
-      "carbon_kg": 17137.131731416615,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-07",
-      "strategy": "legacy_balanced",
-      "cost_cny": 35267.71036213316,
-      "carbon_kg": 17086.688676595957,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1839,26 +1103,6 @@
     },
     {
       "date": "2025-10-08",
-      "strategy": "legacy_economic",
-      "cost_cny": 43429.04298199371,
-      "carbon_kg": 20470.01838449197,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-08",
-      "strategy": "legacy_balanced",
-      "cost_cny": 43656.00657367955,
-      "carbon_kg": 20423.596938162962,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-08",
       "strategy": "lp_economic",
       "cost_cny": 43424.08826316676,
       "carbon_kg": 20469.30688622767,
@@ -1884,26 +1128,6 @@
       "carbon_kg": 27333.74983796656,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-10",
-      "strategy": "legacy_economic",
-      "cost_cny": 61298.46732990659,
-      "carbon_kg": 27264.754878918277,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-10",
-      "strategy": "legacy_balanced",
-      "cost_cny": 61525.43092159243,
-      "carbon_kg": 27214.38632880359,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -1937,26 +1161,6 @@
     },
     {
       "date": "2025-10-11",
-      "strategy": "legacy_economic",
-      "cost_cny": 54244.419401906816,
-      "carbon_kg": 24842.498675207644,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-11",
-      "strategy": "legacy_balanced",
-      "cost_cny": 54471.382993592655,
-      "carbon_kg": 24796.98666380814,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-11",
       "strategy": "lp_economic",
       "cost_cny": 54239.464683079874,
       "carbon_kg": 24842.69661187284,
@@ -1982,26 +1186,6 @@
       "carbon_kg": 23327.548552881064,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-12",
-      "strategy": "legacy_economic",
-      "cost_cny": 49764.012902626826,
-      "carbon_kg": 23253.265481423226,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-12",
-      "strategy": "legacy_balanced",
-      "cost_cny": 49990.976494312665,
-      "carbon_kg": 23208.1850437181,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -2035,26 +1219,6 @@
     },
     {
       "date": "2025-10-13",
-      "strategy": "legacy_economic",
-      "cost_cny": 51231.853725623,
-      "carbon_kg": 23727.974817428578,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-13",
-      "strategy": "legacy_balanced",
-      "cost_cny": 51458.81731730883,
-      "carbon_kg": 23678.157838059888,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-13",
       "strategy": "lp_economic",
       "cost_cny": 51226.89900679605,
       "carbon_kg": 23723.867786124596,
@@ -2080,26 +1244,6 @@
       "carbon_kg": 21258.783477732315,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-14",
-      "strategy": "legacy_economic",
-      "cost_cny": 45089.99897853701,
-      "carbon_kg": 21189.799173005595,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-14",
-      "strategy": "legacy_balanced",
-      "cost_cny": 45316.96257022285,
-      "carbon_kg": 21139.419968569342,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -2133,26 +1277,6 @@
     },
     {
       "date": "2025-10-15",
-      "strategy": "legacy_economic",
-      "cost_cny": 48301.71454409459,
-      "carbon_kg": 22495.414114794305,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-15",
-      "strategy": "legacy_balanced",
-      "cost_cny": 48528.67813578042,
-      "carbon_kg": 22446.531624681356,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-15",
       "strategy": "lp_economic",
       "cost_cny": 48296.75982526765,
       "carbon_kg": 22492.24157274606,
@@ -2178,26 +1302,6 @@
       "carbon_kg": 22571.224406252783,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-16",
-      "strategy": "legacy_economic",
-      "cost_cny": 49071.04298852685,
-      "carbon_kg": 22496.709006623274,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473218,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-16",
-      "strategy": "legacy_balanced",
-      "cost_cny": 49298.006580212685,
-      "carbon_kg": 22451.860897089813,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {
@@ -2231,26 +1335,6 @@
     },
     {
       "date": "2025-10-17",
-      "strategy": "legacy_economic",
-      "cost_cny": 46696.99674985151,
-      "carbon_kg": 21710.348590794038,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-17",
-      "strategy": "legacy_balanced",
-      "cost_cny": 46923.96034153734,
-      "carbon_kg": 21659.663471327465,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-17",
       "strategy": "lp_economic",
       "cost_cny": 46692.04203102457,
       "carbon_kg": 21705.37341939217,
@@ -2276,26 +1360,6 @@
       "carbon_kg": 25145.391488041823,
       "curtail_kwh": 0,
       "throughput_kwh": 480.63157894736855,
-      "verified": true
-    },
-    {
-      "date": "2025-10-20",
-      "strategy": "legacy_economic",
-      "cost_cny": 56021.391806176434,
-      "carbon_kg": 25070.02637266841,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1697.6893253473215,
-      "budget_infeasible_steps": 0,
-      "verified": true
-    },
-    {
-      "date": "2025-10-20",
-      "strategy": "legacy_balanced",
-      "cost_cny": 56248.35539786226,
-      "carbon_kg": 25026.027978878854,
-      "curtail_kwh": 0,
-      "throughput_kwh": 1119.4060969992422,
-      "budget_infeasible_steps": 0,
       "verified": true
     },
     {

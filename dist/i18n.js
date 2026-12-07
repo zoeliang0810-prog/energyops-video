@@ -1,5 +1,10 @@
 let interfaceLanguage = "zh";
 const translations = {
+  "固定时段预测费用": "Fixed-timer forecast cost",
+  "当前时段无需充放电": "No charge or discharge needed in this hour",
+  "按全天目标与约束安排充电": "Charge according to the full-horizon objective and constraints",
+  "按全天目标与约束安排放电": "Discharge according to the full-horizon objective and constraints",
+  "预测变化后原费用目标不可达，已采用最低费用恢复方案。预算缺口": "Forecast changes made the original cost target infeasible. Using the cheapest feasible recovery. Budget shortfall",
   当日预测光伏电量: "Forecast daily PV energy",
   "校园光伏布置图，右下角为装机容量表": "Campus PV layout with the installed-capacity table at bottom right",
   "校园光伏布置图 · 点击查看大图": "Campus PV layout · Open full-size image",
@@ -350,8 +355,8 @@ const translations = {
   展开全部24个时段: "Expand all 24 hours",
   收起: "Collapse",
   逐时购电碳排: "Hourly grid emissions",
-  "经济基准为同条件候选集中最低费用。C在费用上限内优先减碳。":
-    "The economic baseline is the lowest-cost candidate. Plan C minimizes emissions within the cost cap.",
+  "经济方案最小化预测购电费用。C保留一半预测节费空间，其余用于减碳。":
+    "Plan C retains half of the forecast saving against fixed charging and uses the remaining headroom to reduce emissions.",
   "当前约束下B、C结果一致，未人为制造差异。":
     "Plans B and C coincide under the current cap; no artificial difference is introduced.",
   "每小时购电量乘碳因子，24小时合计对应方案总排放。":
@@ -368,8 +373,8 @@ const translations = {
     "power balance, energy evolution, SOC, exclusivity and totals.",
   "仅250 kW有功限额筛查，不等于潮流或动态稳定性通过。":
     "Only a 250 kW active-power limit check; not power-flow or dynamic-stability approval.",
-  "C方案费用上限；相对经济基准增加不超过 ":
-    "Plan C cost cap; maximum increase above the economic baseline: ",
+  "C方案还保留固定策略一半预测节费空间；经济费用增幅上限 ":
+    "Plan C also retains half the forecast saving against fixed charging; economic cost increase limit: ",
   "弃光电量　｜　终态能量差 ": "Curtailed energy | terminal energy difference ",
   "同负荷、光伏、电价、碳因子及24小时周期；不含设备投资、折旧或回本。正常储能方案初末能量一致；故障状态若不一致，费用差包含能量差异。":
     "Same load, PV, prices, factors and 24-hour horizon. Excludes capital cost, depreciation and payback. Normal battery plans preserve initial energy; fault cases may contain terminal-energy effects.",
@@ -381,8 +386,8 @@ const translations = {
     "This page sends no control commands. The execution feedback path remains to be agreed.",
   缺失数据演示: "Missing-data demo",
   恢复碳因子: "Restore carbon factors",
-  "规则启发式扫描，不保证全局最优；预测、因子和设备为合成输入。":
-    "Rule-based candidate scan; no global optimality guarantee. Forecasts, factors and assets are synthetic.",
+  "小时级线性规划；预测包含归档回放，因子与设备参数需现场核验。":
+    "Hourly linear programming. Forecasts include archived replay; factors and equipment parameters require site validation.",
   "数据类型：模拟　｜　时间粒度：1小时　｜　仅用于方案仿真与演示，不下发设备指令":
     "Synthetic data | 1-hour intervals | Simulation and demonstration only; no equipment commands.",
   专业模块输出记录: "Module output archive",
@@ -462,8 +467,8 @@ const translations = {
   待接入: "Not connected",
   "联动曲线、候选比较、独立复算、四种恢复反馈、报告导出。":
     "Linked charts, candidate comparisons, independent checks, four recovery feedback states and report export.",
-  "真实数据、正式预测模型、优化求解器、潮流与故障算法、在线大模型。":
-    "Production data, forecasting models, solvers, power-flow/fault algorithms and online LLMs.",
+  "同期校园实测、专业电网模型、在线大模型与电池退化参数。":
+    "Matched campus measurements, professional grid models, online LLMs and battery degradation parameters.",
   "事件类型：储能支路断开": "Event: battery branch disconnected",
   "来源：预设仿真": "Source: preset simulation",
   发生时间: "Event time",
@@ -612,7 +617,10 @@ Parent plan: ${r.parent || "None"}
 Estimated grid cost: ${p.cost.toFixed(2)} CNY
 Estimated grid emissions: ${p.carbon.toFixed(2)} kgCO2
 Curtailed energy: ${p.curtail.toFixed(2)} kWh
+Fixed-timer forecast cost: ${p.fixedTimerCost?.toFixed(2) ?? "Not available"} CNY
+Plan C retains half of forecast economic savings against the fixed timer. Actual replay costs may differ.
 Cost-increase cap: ${r.intent && r.intent.max_cost_increase_pct === null ? "Not set" : r.config.budget + "% above the same-state economic candidate"}
+Budget status: ${p.budgetInfeasible ? "Infeasible; cheapest feasible recovery" : "Feasible"}
 Terminal SOC: ${p.rows[23].soc.toFixed(2)}%
 Terminal energy difference: ${(p.terminal - p.initial).toFixed(3)} kWh
 Independent verification: ${v.ok ? "Passed" : "Failed"}
@@ -748,15 +756,15 @@ Object.assign(translations, {
   "限额筛查、预设故障与反馈分支":
     "Limit checks, preset faults and feedback branches",
   "调度、Agent、页面与集成": "Dispatch, agent, interface and integration",
-  "启发式计划、规则解释、版本与报告":
-    "Heuristic plans, rule-based explanation, versions and reports",
+  "线性规划、规则解释、版本与报告":
+    "Linear programming, rule-based explanation, versions and reports",
   当前执行链: "Current execution chain",
   输入: "Input",
   "时间/单位/完整性检查": "Time, units and completeness checks",
   合成预测: "Synthetic forecast",
   碳因子: "Carbon factor",
-  "81 组候选权重扫描（非全局优化求解）":
-    "81 candidate weight scans (not globally optimal solving)",
+  "小时级线性规划（功率、SOC、费用与终态约束）":
+    "Hourly linear programming with power, SOC, cost and terminal constraints",
   "独立功率 / 能量 / 费用 / 碳排复算":
     "Independent power / energy / cost / emissions recalculation",
   "有功限额筛查（非 AC 潮流）": "Active-power screening (not AC power flow)",
@@ -768,14 +776,14 @@ Object.assign(translations, {
   "填写判据、检查范围及结果，不自动判定通过":
     "Provide criteria, check scope and assessment; no automatic approval",
   计算方式: "Calculation method",
-  "81组电价与碳因子权重候选扫描，不保证全局最优。":
-    "Scan 81 price/carbon weight candidates; global optimality is not guaranteed.",
+  "小时级线性规划，显式约束功率、SOC、终态电量与预测费用。":
+    "Hourly linear programming with explicit power, SOC, terminal energy and forecast cost constraints.",
   充放电依据: "Charge/discharge basis",
-  "加权分数、SOC范围、充放电功率及末端能量恢复约束。":
-    "Weighted scores, SOC bounds, power limits and terminal-energy recovery constraints.",
+  "联合求解全天动作，满足SOC范围、功率和末端电量约束。":
+    "Jointly schedule the full horizon subject to SOC, power and terminal-energy constraints.",
   经济基准: "Economic baseline",
-  "同一输入及设备状态下，候选集中最低费用":
-    "Lowest candidate cost with the same inputs and asset state",
+  "同一输入及设备状态下，线性规划的最低预测购电费用":
+    "Minimum forecast grid purchase cost under the same inputs and asset state",
   费用周期: "Cost horizon",
   "仅计本日购电支出，放电不再次计费。正常计划初末SOC一致，不以消耗初始储电冒充节省；未计设备投资和折旧。":
     "Only electricity purchased in this day is charged; discharge is not charged again. Normal plans preserve initial SOC, avoiding artificial savings from initial stored energy. Capital cost and depreciation are excluded.",

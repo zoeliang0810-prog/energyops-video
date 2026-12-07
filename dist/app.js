@@ -449,7 +449,7 @@ function dispatch() {
     )
     .join(
       "",
-    )}</select></div><div class="field"><label for="budget">允许费用增幅（%，0–30）</label><input id="budget" type="number" min="0" max="30" value="${S.budget}" onchange="change('budget',this.value)"></div><div class="field"><label>设备配置 / 当前输入</label><span class="sub">${S.capacity} kWh / ${S.power} kW<br>DEMO-D${S.dataVersion}</span></div>${btn("生成并检查方案", "runPlan()", "primary")}${btn(S.missing ? "恢复碳因子" : "模拟缺失碳因子", "toggleMissingInput()", "small")}</div>${S.missing ? '<div class="notice error">碳因子缺失：当前阻断方案生成，不能补零或使用旧方案冒充新结果。点击“恢复碳因子”后重新计算。</div>' : ""}<div class="notice">${S.current ? `当前计划 <b>${S.current.id}</b> · ${p.name} · ${S.current.stateLabel} · 引用 DEMO-D${config.version}` : "当前展示待计算预览，点击“生成并检查方案”创建正式演示记录。"}　算法为 81 组权重候选的启发式扫描，不保证全局最优；独立复算不等于电网校核。</div><div class="analysis-grid"><div><div class="kpis">${kpi("购电费用", fmt(p.cost), "元", `${p.name} · 同输入经济基准 ${fmt(base.cost)} 元`)}${kpi("购电碳排", fmt(p.carbon), "kgCO₂", `相对经济基准 ${fmt((p.carbon / base.carbon - 1) * 100)}%`)}${kpi("弃光电量", fmt(p.curtail), "kWh", "禁止反送电 · 剩余光伏计入弃光")}${kpi("独立复算", S.current ? (v.ok ? "通过" : "失败") : "待运行", "", S.current ? "功率平衡 / SOC / 成本 / 碳排" : "生成后保存检查结果")}</div>${panel(
+    )}</select></div><div class="field"><label for="budget">允许费用增幅（%，0–30）</label><input id="budget" type="number" min="0" max="30" value="${S.budget}" onchange="change('budget',this.value)"></div><div class="field"><label>设备配置 / 当前输入</label><span class="sub">${S.capacity} kWh / ${S.power} kW<br>DEMO-D${S.dataVersion}</span></div>${btn("生成并检查方案", "runPlan()", "primary")}${btn(S.missing ? "恢复碳因子" : "模拟缺失碳因子", "toggleMissingInput()", "small")}</div>${S.missing ? '<div class="notice error">碳因子缺失：当前阻断方案生成，不能补零或使用旧方案冒充新结果。点击“恢复碳因子”后重新计算。</div>' : ""}<div class="notice">${S.current ? `当前计划 <b>${S.current.id}</b> · ${p.name} · ${S.current.stateLabel} · 引用 DEMO-D${config.version}` : "当前展示待计算预览，点击“生成并检查方案”创建正式演示记录。"}　算法采用小时级线性规划；独立复算不等于电网校核。</div><div class="analysis-grid"><div><div class="kpis">${kpi("购电费用", fmt(p.cost), "元", `${p.name} · 同输入经济基准 ${fmt(base.cost)} 元`)}${kpi("购电碳排", fmt(p.carbon), "kgCO₂", `相对经济基准 ${fmt((p.carbon / base.carbon - 1) * 100)}%`)}${kpi("弃光电量", fmt(p.curtail), "kWh", "禁止反送电 · 剩余光伏计入弃光")}${kpi("独立复算", S.current ? (v.ok ? "通过" : "失败") : "待运行", "", S.current ? "功率平衡 / SOC / 成本 / 碳排" : "生成后保存检查结果")}</div>${panel(
     "日内功率计划",
     chart([
       { name: "负荷", values: p.rows.map((r) => r.load), color: colors.load },
@@ -493,7 +493,7 @@ function comparison() {
   const ps = S.current?.alternatives || draft;
   return panel(
     "同输入方案比较",
-    `<div class="tablewrap"><table><thead><tr><th>方案目标</th><th>费用 / 元</th><th>碳排 / kgCO₂</th><th>费用增幅</th><th>预算约束</th><th>查看</th></tr></thead><tbody>${ps.map((p) => `<tr class="${plan().key === p.key ? "selected" : ""}"><td>${p.name}</td><td>${fmt(p.cost)}</td><td>${fmt(p.carbon)}</td><td>${fmt((p.cost / ps[0].cost - 1) * 100)}%</td><td>${p.cost <= ps[0].cost * (1 + currentConfig().budget / 100) + 1e-6 ? "✓ 满足" : "超出预算"}</td><td>${btn("选择", `choose('${p.key}')`, "small")}</td></tr>`).join("")}</tbody></table></div><div class="chart-note" style="padding-top:12px">预算相对同状态、同配置的经济启发式基准；不宣称全局经济最优。故障前后结果请查看事件比较。</div>`,
+    `<div class="tablewrap"><table><thead><tr><th>方案目标</th><th>费用 / 元</th><th>碳排 / kgCO₂</th><th>费用增幅</th><th>预算约束</th><th>查看</th></tr></thead><tbody>${ps.map((p) => `<tr class="${plan().key === p.key ? "selected" : ""}"><td>${p.name}</td><td>${fmt(p.cost)}</td><td>${fmt(p.carbon)}</td><td>${fmt((p.cost / ps[0].cost - 1) * 100)}%</td><td>${p.cost <= ps[0].cost * (1 + currentConfig().budget / 100) + 1e-6 ? "✓ 满足" : "超出预算"}</td><td>${btn("选择", `choose('${p.key}')`, "small")}</td></tr>`).join("")}</tbody></table></div><div class="chart-note" style="padding-top:12px">预算同时参考经济方案与固定充放电，保留一半预测节费空间。故障前后结果请查看事件比较。</div>`,
   );
 }
 function choose(key) {
@@ -786,7 +786,7 @@ function reports() {
           `<div class="row"><div><strong>${v[0]}</strong><p>${v[1]}</p></div>${btn("查看", `showEvidence('${v[2]}')`, "small")}</div>`,
       )
       .join("")}</div>`,
-  )}${panel("交付边界", `<div class="card-pad"><p class="sub">本 Demo 用于产品流程演示和团队答辩。生成记录保存在当前页面会话中，刷新将清空，请及时导出。</p><div class="row"><strong>已实现</strong><p>联动曲线、候选比较、独立复算、四种恢复反馈、报告导出。</p></div><div class="row"><strong>待接入</strong><p>真实数据、正式预测模型、优化求解器、潮流与故障算法、在线大模型。</p></div></div>`)}</div>${teamCards()}`;
+  )}${panel("交付边界", `<div class="card-pad"><p class="sub">本 Demo 用于产品流程演示和团队答辩。生成记录保存在当前页面会话中，刷新将清空，请及时导出。</p><div class="row"><strong>已实现</strong><p>联动曲线、候选比较、独立复算、四种恢复反馈、报告导出。</p></div><div class="row"><strong>待接入</strong><p>同期校园实测、专业电网模型、在线大模型与电池退化参数。</p></div></div>`)}</div>${teamCards()}`;
 }
 function openRecord(id) {
   const r = S.records.find((r) => r.id === id);
@@ -889,9 +889,9 @@ function showEvidence(type) {
 function showTeam() {
   modal(
     "团队模块与本次执行详情",
-    `<p>以下展示文档分工与当前 Demo 的实现边界；不代表各成员真实算法已经接入，也不用于推断实际工时。</p><table><thead><tr><th>成员</th><th>模块 / 交付</th><th>本次演示实现</th></tr></thead><tbody><tr><td>韦佳伶</td><td>预测、数据处理、误差与版本</td><td>合成预测接口与误差复算</td></tr><tr><td>凌俊楷</td><td>碳因子、光储参数、调度参与</td><td>广东2025年S1情景K-means典型日与设备参数联动</td></tr><tr><td>高翰林</td><td>电网分析、诊断与恢复</td><td>限额筛查、预设故障与反馈分支</td></tr><tr><td>梁紫昱</td><td>调度、Agent、页面与集成</td><td>启发式计划、规则解释、版本与报告</td></tr></tbody></table><h3 style="margin-top:22px">当前执行链</h3><pre>输入 DEMO-D${S.dataVersion} → 时间/单位/完整性检查
+    `<p>以下展示文档分工与当前 Demo 的实现边界；不代表各成员真实算法已经接入，也不用于推断实际工时。</p><table><thead><tr><th>成员</th><th>模块 / 交付</th><th>本次演示实现</th></tr></thead><tbody><tr><td>韦佳伶</td><td>预测、数据处理、误差与版本</td><td>合成预测接口与误差复算</td></tr><tr><td>凌俊楷</td><td>碳因子、光储参数、调度参与</td><td>广东2025年S1情景K-means典型日与设备参数联动</td></tr><tr><td>高翰林</td><td>电网分析、诊断与恢复</td><td>限额筛查、预设故障与反馈分支</td></tr><tr><td>梁紫昱</td><td>调度、Agent、页面与集成</td><td>线性规划、规则解释、版本与报告</td></tr></tbody></table><h3 style="margin-top:22px">当前执行链</h3><pre>输入 DEMO-D${S.dataVersion} → 时间/单位/完整性检查
 → DEMO-F1 合成预测 + DEMO-C1 碳因子
-→ 81 组候选权重扫描（非全局优化求解）
+→ 小时级线性规划（功率、SOC、费用与终态约束）
 → 独立功率 / 能量 / 费用 / 碳排复算
 → ${gridScreenLabel()}（非 AC 潮流）
 → ${S.current ? S.current.id + " / " + S.current.plan.name : "尚未生成计划"}
@@ -901,7 +901,7 @@ function showTeam() {
 function reportText(r) {
   if (interfaceLanguage === "en") return englishReportText(r);
   const v = Engine.verify(r.plan);
-  return `# EnergyOps 演示方案报告\n\n计划：${r.id}\n场景日期：${r.config.date}\n时区：Asia/Shanghai；粒度：1h\n目标：${r.plan.name}\n${r.intent ? "目标来源：DeepSeek Mock（本地规则）\n" : ""}预测输出：${r.inputs?.forecast || "—"}\n参数输出：${r.inputs?.parameters || "—"}\n交接状态：导出不等于执行，本页面不发送控制指令。\n数据版本：DEMO-D${r.config.version}\n光伏：${r.config.pvKwp} kWp\n储能：${r.config.capacity} kWh / ${r.config.power} kW\n设备状态：${r.stateLabel}\n父计划：${r.parent || "无"}\n预计购电费用：${fmt(r.plan.cost, 2)} 元\n购电碳排：${fmt(r.plan.carbon, 2)} kgCO2\n弃光：${fmt(r.plan.curtail, 2)} kWh\n允许费用增幅：${r.intent && r.intent.max_cost_increase_pct === null ? "未设置" : r.config.budget + "%（相对同设备状态的经济启发式基准）"}\n终态SOC：${fmt(r.plan.rows[23].soc, 2)}%\n独立复算：${v.ok ? "通过" : "失败"}；功率平衡最大残差 ${v.balance}\n电网检查：${r.config.gridLimitKw == null ? "接入限额待电网组确认" : r.config.gridLimitKw + " kW 有功限额 · " + (Math.max(...r.plan.rows.map((x) => x.grid)) <= r.config.gridLimitKw ? "通过" : "越限")}，未执行AC潮流\n人工审阅：${r.reviewed ? "已标记" : "待审阅"}\n\n## 数据与算法边界\n负荷、光伏和电价可为合成；碳因子为广东2025年S1情景K-means典型日中心，与负荷不是同一地点、同一年份的同步实测。规则启发式扫描81组权重，不保证全局最优；方案解释由固定规则生成。不下发设备控制，不证明真实节费、减排、故障检测效果或投资回报。\n\n## 分工\n韦佳伶：负荷与光伏预测；凌俊楷：碳因子与光储参数、调度参与；高翰林：电网与故障恢复；梁紫昱：调度、Agent、页面与集成。正式专业模型待接入。\n\n## 逐时计划\n\n时段,负荷kW,光伏kW,购电kW,充电kW,放电kW,SOC%,电价元/kWh,碳因子kgCO2/kWh\n${r.plan.rows.map((x) => [x.h, x.load, x.pv, x.grid.toFixed(3), x.charge.toFixed(3), x.discharge.toFixed(3), x.soc.toFixed(3), x.price, x.carbon].join(",")).join("\n")}\n`;
+  return `# EnergyOps 演示方案报告\n\n计划：${r.id}\n场景日期：${r.config.date}\n时区：Asia/Shanghai；粒度：1h\n目标：${r.plan.name}\n${r.intent ? "目标来源：DeepSeek Mock（本地规则）\n" : ""}预测输出：${r.inputs?.forecast || "—"}\n参数输出：${r.inputs?.parameters || "—"}\n交接状态：导出不等于执行，本页面不发送控制指令。\n数据版本：DEMO-D${r.config.version}\n光伏：${r.config.pvKwp} kWp\n储能：${r.config.capacity} kWh / ${r.config.power} kW\n设备状态：${r.stateLabel}\n父计划：${r.parent || "无"}\n预计购电费用：${fmt(r.plan.cost, 2)} 元\n购电碳排：${fmt(r.plan.carbon, 2)} kgCO2\n弃光：${fmt(r.plan.curtail, 2)} kWh\n允许费用增幅：${r.intent && r.intent.max_cost_increase_pct === null ? "未设置" : r.config.budget + "%（相对经济方案，且保留固定策略一半预测节费空间）"}\n固定时段预测费用：${fmt(r.plan.fixedTimerCost, 2)} 元\nC方案保留预测节费比例：${fmt((r.plan.savingsRetention ?? 0.5) * 100, 0)}%\n预算状态：${r.plan.budgetInfeasible ? "不可达，采用最低费用恢复" : "可达"}\n终态SOC：${fmt(r.plan.rows[23].soc, 2)}%\n独立复算：${v.ok ? "通过" : "失败"}；功率平衡最大残差 ${v.balance}\n电网检查：${r.config.gridLimitKw == null ? "接入限额待电网组确认" : r.config.gridLimitKw + " kW 有功限额 · " + (Math.max(...r.plan.rows.map((x) => x.grid)) <= r.config.gridLimitKw ? "通过" : "越限")}，未执行AC潮流\n人工审阅：${r.reviewed ? "已标记" : "待审阅"}\n\n## 数据与算法边界\n负荷、光伏和电价可为合成；碳因子为广东2025年S1情景K-means典型日中心，与负荷不是同一地点、同一年份的同步实测。小时级线性规划在给定预测与设备约束下求解；方案解释由固定规则生成。不下发设备控制，不证明真实节费、减排、故障检测效果或投资回报。\n\n## 分工\n韦佳伶：负荷与光伏预测；凌俊楷：碳因子与光储参数、调度参与；高翰林：电网与故障恢复；梁紫昱：调度、Agent、页面与集成。正式专业模型待接入。\n\n## 逐时计划\n\n时段,负荷kW,光伏kW,购电kW,充电kW,放电kW,SOC%,电价元/kWh,碳因子kgCO2/kWh\n${r.plan.rows.map((x) => [x.h, x.load, x.pv, x.grid.toFixed(3), x.charge.toFixed(3), x.discharge.toFixed(3), x.soc.toFixed(3), x.price, x.carbon].join(",")).join("\n")}\n`;
 }
 function download(name, text, type = "text/markdown;charset=utf-8") {
   if (interfaceLanguage === "en") name = englishFilename(name);

@@ -13,12 +13,15 @@ const firstPlan = w.run("JSON.stringify(S.records[0])");
 const oldCost = w.run("S.current.plan.cost"),
   oldCarbon = w.run("S.current.plan.carbon");
 w.run("applyBudget(10)");
-assert.ok(w.run("S.current.plan.cost") > oldCost);
-assert.ok(w.run("S.current.plan.carbon") < oldCarbon);
+// A wider economic cap may be inactive because the fixed-timer savings cap
+// is tighter. Increasing a budget must not force an artificial cost change.
+assert.ok(w.run("S.current.plan.cost") >= oldCost - 1e-6);
+assert.ok(w.run("S.current.plan.carbon") <= oldCarbon + 1e-6);
 assert.equal(w.run("JSON.stringify(S.archive[0])"), archived);
 assert.equal(w.run("JSON.stringify(S.records[0])"), firstPlan);
 w.run("applyBudget(30)");
-assert.ok(w.nodes.get("#app").innerHTML.includes("B、C结果一致"));
+assert.ok(w.run("S.current.plan.cost <= S.current.plan.fixedTimerCost + 1e-6"));
+assert.equal(w.run("S.current.plan.solver"), "hourly-lp-v1");
 assert.ok(!/<label>费用增幅<\/label>/.test(w.nodes.get("#app").innerHTML));
 w.run('UI.curve="carbon";render()');
 let html = w.nodes.get("#app").innerHTML;

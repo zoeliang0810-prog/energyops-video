@@ -1,5 +1,6 @@
-/* Deterministic demonstration engine. No production optimizer or trained model. */
+/* Simulation engine with hourly constrained LP and retained legacy benchmark. */
 (function (root) {
+  const optimizer = typeof module !== "undefined" ? require("./dispatch-optimizer.js") : root.DispatchOptimizer;
   const hours = Array.from({ length: 24 }, (_, i) => i);
   function dataset(scenario = "sunny") {
     const load = hours.map((h) =>
@@ -159,7 +160,7 @@
       terminal: energy,
     };
   }
-  function plans(data, config, state = "normal", prefix = null, frozenHours = 14) {
+  function legacyPlans(data, config, state = "normal", prefix = null, frozenHours = 14) {
     const candidates = Array.from({ length: 81 }, (_, i) =>
       calculate(data, config, i * 0.1, state, prefix, frozenHours),
     );
@@ -175,8 +176,20 @@
       { ...constrained, key: "balanced", name: "成本约束低碳" },
     ];
   }
+  function plans(data, config, state = "normal", prefix = null, frozenHours = 14) {
+    return optimizer.plans(data, config, state, prefix, frozenHours);
+  }
   function planRemaining(data, config, dayAhead, history) {
-    return plans(data, config, "normal", history.map(entry => entry.actual), history.length)
+    const solve = config.optimizer === "legacy" ? legacyPlans : plans;
+    // Compare whole-day costs, including the executed prefix. Re-starting the
+    // timer at the optimizer's new SOC each hour would silently reset its budget.
+    const referenceData = { ...data, load: [...data.load], pv: [...data.pv] };
+    for (const entry of history) {
+      referenceData.load[entry.actual.h] = entry.actual.load;
+      referenceData.pv[entry.actual.h] = entry.actual.pv;
+    }
+    const dailyFixedTimerCost = optimizer.fixedTimer(referenceData, config).cost;
+    return solve(data, { ...config, dailyFixedTimerCost }, "normal", history.map(entry => entry.actual), history.length)
       .find(candidate => candidate.key === dayAhead.key);
   }
   function applyStorageFeedback(data, config, dayAhead, previous, power) {
@@ -262,19 +275,24 @@
     );
     const cost = plan.rows.reduce((s, r) => s + r.grid * r.price, 0),
       carbon = plan.rows.reduce((s, r) => s + r.grid * r.carbon, 0);
+    const terminalError = plan.rows.at(-1).energy - (plan.terminalTarget ?? plan.initial);
+    const capSatisfied = plan.costCap == null || cost <= plan.costCap + 1e-6;
     return {
       ok:
         balance < 1e-6 &&
         energyError < 1e-6 &&
         bounds &&
         Math.abs(cost - plan.cost) < 1e-6 &&
-        Math.abs(carbon - plan.carbon) < 1e-6,
+        Math.abs(carbon - plan.carbon) < 1e-6 &&
+        (plan.terminalTarget == null || Math.abs(terminalError) < 1e-6) && capSatisfied,
       balance,
       energyError,
       bounds,
       cost,
       carbon,
       terminal: plan.terminal - plan.initial,
+      terminalError,
+      capSatisfied,
     };
   }
   function noStorage(data) {
@@ -300,7 +318,7 @@
       ),
     };
   }
-  const api = { dataset, calculate, plans, verify, error, noStorage, advanceSimulation, applyStorageFeedback };
+  const api = { dataset, calculate, plans, legacyPlans, fixedTimer: optimizer.fixedTimer, verify, error, noStorage, advanceSimulation, applyStorageFeedback };
   root.Engine = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,3 +1,15 @@
+## 通用代码公开备份（2026-12-23）
+
+- [源码范围与恢复说明](code/README.md)
+- [Demo 界面与浏览器调度代码](code/demo/README.md)
+- [Python 调度、验证和 Agent 核心](code/energyops-core/README.md)
+- [Dashboard 源码归档](code/dashboard/README.md)
+- [校验范围与未执行项](code/VALIDATION.md)
+
+这些是排除了私有输入的源码归档。真实负荷、原始预测序列、专用表计映射、私有 Dashboard 数据及编译视图均不包含在本次上传中。部分集成测试和完整运行需要另行提供经批准的本地输入；既有根目录 Demo 保持原状。
+
+---
+
 ## 最新公开 3D 模型、视频与 Remotion 工程（2026-12-23）
 
 - [3D 场景与模型说明](models/campus3d/README.md) · [下载公开 GLB](models/campus3d/models/hkust-gz-campus-public.glb)

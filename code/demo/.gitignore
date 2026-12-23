@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env*
+.openai/
+outputs/
+config/
+tools/osm_cache/
+dist/load-forecast-data.js
+dist/joint-forecast-data.js
+dist/carbon-factor-data.js
+dist/campus3d/

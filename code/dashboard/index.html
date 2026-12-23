@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Data app</title>
+    <style>
+      .energyops-skip-link:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .energyops-skip-link:focus {
+        position: fixed;
+        inset-block-start: 12px;
+        inset-inline-start: 12px;
+        z-index: 10000;
+        padding: 12px 16px;
+        color: #1a1c1f;
+        background: #fff;
+        outline: 2px solid currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="energyops-skip-link" href="#energyops-content">跳到主要内容</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

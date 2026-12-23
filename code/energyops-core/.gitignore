@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+outputs/
+data/
+config/
+src/energyops/load_data.py

@@ -1,0 +1,15 @@
+{
+  "release": "2026-12-23",
+  "simulation_only": true,
+  "real_energy_data_included": false,
+  "energy_source": "independent deterministic formulas",
+  "geometry_source": "OpenStreetMap (ODbL)",
+  "glb": {
+    "path": "hkust-gz-campus-public.glb",
+    "sha256": "4123b5a4b6278953d17b7462d5607453b0e27572644e173b69d14ceba84707ca"
+  },
+  "private_original_videos_included": false,
+  "public_preview_audio": "none",
+  "remotion_audio": "synthetic silence",
+  "note": "Latest scene source and editable segment timings; footage replaced with synthetic-only model preview."
+}

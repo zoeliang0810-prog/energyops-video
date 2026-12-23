@@ -1,3 +1,14 @@
+## 最新公开 3D 模型、视频与 Remotion 工程（2026-12-23）
+
+- [3D 场景与模型说明](models/campus3d/README.md) · [下载公开 GLB](models/campus3d/models/hkust-gz-campus-public.glb)
+- [中文合成数据视频预览](videos/energyops-public-zh.mp4) · [英文合成数据视频预览](videos/energyops-public-en.mp4)
+- [Remotion 可编辑工程与运行方法](remotion/README.md)
+- [公开范围与数据边界](PUBLIC_RELEASE.md) · [验证记录](VALIDATION.md)
+
+这部分保留最新建模源码和两条可编辑时间线，能源数据均由独立公式生成。原始业务录屏、真实负荷和混合旁白未上传，公开视频使用替换后的合成场景并移除原音轨。所附 MP4 为三维模型公开预览，不是完整 Remotion 时间线的渲染成片。
+
+---
+
 # EnergyOps 园区能源调度 Demo
 
 EnergyOps 从零碳校园建设前的**光储配置模拟**切入，最终面向园区管理人员的**日常能源调度**。规划阶段比较候选设备的运行表现。设备投运后，产品将读取设备规格、可用功率和并网约束，沿用日前计划与日内反馈流程。
